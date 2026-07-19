@@ -379,6 +379,10 @@
         </div>
 
         <div id="tab-docs" class="tab-content">
+            <div style="padding: 15px; font-size: 15px; border-bottom: 2px solid #808080;">
+                <span style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;">If you are using a screen reader, the embedded document below may not be fully accessible. </span>
+                <a href="https://docs.google.com/document/d/e/2PACX-1vSW58YO02QIHbZbsao0XwDgwoOG_gqLRO66WPePjjpPT2AYRI3-uGR6LTb3M6we0ScXPiWs72HKrotx/pub" target="_blank" rel="noopener noreferrer" style="color: #000; font-weight: bold; text-decoration: underline;">Open documentation in a new tab</a>
+            </div>
             <!-- Replace this URL with your actual published Google Doc embed URL -->
             <iframe src="https://docs.google.com/document/d/e/2PACX-1vSW58YO02QIHbZbsao0XwDgwoOG_gqLRO66WPePjjpPT2AYRI3-uGR6LTb3M6we0ScXPiWs72HKrotx/pub?embedded=true" style="width:100%; min-width: 800px; height: 500px; border: none;" title="App Documentation"></iframe>
         </div>
@@ -520,6 +524,9 @@
                         a.download = generatedFileName;
                         a.click();
                         URL.revokeObjectURL(url);
+                        
+                        // Free the file from Emscripten's virtual filesystem to prevent memory leaks
+                        Module.FS.unlink(generatedFileName);
                         
                         statusBar.innerText = "Download complete. BrailleGen ready!";
                     } catch (e) {
